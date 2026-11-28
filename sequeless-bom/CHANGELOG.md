@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.5.0...sequeless-bom-v0.6.0) (2026-11-28)
+
+
+### Features
+
+* **bom:** pin sequeless-bom to released versions ([bdf1449](https://github.com/sequeless/sequeless-build/commit/bdf14495fdabb77f8968f3ada8cfa5677edea3ca))
+
+
+### Bug Fixes
+
+* **bom:** name the expression modules in the Stage 1 comment ([cd0cda8](https://github.com/sequeless/sequeless-build/commit/cd0cda80a4bda98637805bb918b3541a019a8f98))
+
 ## [0.5.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.4.0...sequeless-bom-v0.5.0) (2026-11-28)
 
 

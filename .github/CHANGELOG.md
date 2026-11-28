@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/sequeless/sequeless-build/compare/workflows-v0.1.3...workflows-v0.1.4) (2026-11-28)
+
+
+### Bug Fixes
+
+* **workflows:** deploy manifest modules missing from GitHub Packages ([#81](https://github.com/sequeless/sequeless-build/issues/81)) ([cb247f9](https://github.com/sequeless/sequeless-build/commit/cb247f98a4c03db3aa31e5a2cba128ef8ead3508))
+
 ## [0.1.3](https://github.com/sequeless/sequeless-build/compare/workflows-v0.1.2...workflows-v0.1.3) (2026-11-10)
 
 

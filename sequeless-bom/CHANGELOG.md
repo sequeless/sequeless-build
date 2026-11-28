@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.6.0...sequeless-bom-v0.7.0) (2026-11-28)
+
+
+### Features
+
+* **bom:** pin query-schema-adapter 0.3.0 and query-spring-boot-autoconfig 0.5.0 ([#87](https://github.com/sequeless/sequeless-build/issues/87)) ([55cae18](https://github.com/sequeless/sequeless-build/commit/55cae18ebdb87095c4b6d2ca2b5ef5b07457d253))
+
 ## [0.6.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.5.0...sequeless-bom-v0.6.0) (2026-11-28)
 
 

@@ -63,7 +63,7 @@
         <groupId>org.sequeless</groupId>
         <artifactId>sequeless-bom</artifactId>
         <!-- x-release-please-start-version -->
-        <version>0.7.0</version>
+        <version>0.8.0</version>
         <!-- x-release-please-end -->
         <type>pom</type>
         <scope>import</scope>

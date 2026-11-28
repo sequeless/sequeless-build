@@ -49,7 +49,7 @@
   <!-- The sequeless-bom import is pinned to a released version, never a SNAPSHOT: importing
        0.1.0-SNAPSHOT broke the BOM release PR, which sets the BOM to 0.1.0. The expression contract
        (ExpressionBomContractTest, prototype spec 9, #37) is the first testkit contract this module
-       runs against it, so the import returns here (#17, section 6). Bump it when the BOM is released. -->
+       runs against it, so the import returns here (#17, section 6). release-please bumps it with each BOM release. -->
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -62,7 +62,7 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>sequeless-bom</artifactId>
-        <version>0.5.0</version>
+        <version>0.5.0</version> <!-- x-release-please-version -->
         <type>pom</type>
         <scope>import</scope>
       </dependency>

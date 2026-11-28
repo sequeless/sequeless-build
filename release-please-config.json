@@ -20,7 +20,13 @@
       "release-type": "maven",
       "component": "sequeless-bom",
       "initial-version": "0.1.0",
-      "skip-snapshot": true
+      "skip-snapshot": true,
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "/bom-contracts/pom.xml"
+        }
+      ]
     },
     ".github": {
       "release-type": "simple",

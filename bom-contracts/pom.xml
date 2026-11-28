@@ -134,9 +134,7 @@
     <dependency>
       <groupId>org.sequeless</groupId>
       <artifactId>ontology-core</artifactId>
-      <!-- Pinned to the released ontology-core 0.2.0 (spec 18, F2). The sequeless-bom import manages 0.1.0 (G2),
-           and ontology-postgres-adapter 0.1.0 compile-depends on 0.2.0. -->
-      <version>0.2.0</version>
+      <!-- Version-less: the sequeless-bom import manages it. -->
       <scope>test</scope>
     </dependency>
     <dependency>

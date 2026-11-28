@@ -27,10 +27,147 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      # Full history: the provenance lookup walks the manifest's history.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        if: steps.release.outputs.releases_created == 'true'
+        with:
+          fetch-depth: 0
+
+      # Runs on every push, not only when a release is created. A dependency-only bump has a version in the
+      # manifest but no release, so the release path never deploys it. Each manifest module (except .github)
+      # whose POM is absent from GitHub Packages (HTTP 404) is deployed. Only 404 counts as missing; any other
+      # status fails the job before any deploy. A missing module deploys from HEAD only if its sources (its own
+      # directory, its in-repo upstreams and the root pom.xml) are unchanged since the commit that set its version.
+      # Known gaps of that source check: changes to the parent POM, the BOM or plugin configuration, and
+      # drift in external dependency versions.
+      - name: Work out modules to deploy
+        id: modules
+        env:
+          REPOSITORY: ${{ github.repository }}
+          RELEASED: ${{ steps.release.outputs.paths_released }}
+          MAVEN_USERNAME: ${{ github.actor }}
+          MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          MANIFEST=.release-please-manifest.json
+          RELEASED_JSON="${RELEASED:-[]}"
+          # A shallow history would make HEAD the only manifest commit, so the provenance lookup would
+          # silently pick HEAD. Refuse instead.
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+            echo "::error::checkout is shallow; the provenance lookup needs fetch-depth: 0"; exit 1
+          fi
+
+          # Coordinates and in-repo dependency closure of each module, read from HEAD's POMs.
+          # Fails on a missing or non-literal artifactId or groupId, or a POM version that differs from the manifest.
+          INFO=$(python3 - "$MANIFEST" <<'PY'
+          import json, sys
+          import xml.etree.ElementTree as ET
+
+          NS = '{http://maven.apache.org/POM/4.0.0}'
+          manifest = json.load(open(sys.argv[1]))
+
+          def text(el, name):
+              child = el.find(NS + name) if el is not None else None
+              return child.text.strip() if child is not None and child.text else None
+
+          modules = {}
+          for path, version in manifest.items():
+              if path == '.github':
+                  continue
+              root = ET.parse(f'{path}/pom.xml').getroot()
+              parent = root.find(NS + 'parent')
+              group = text(root, 'groupId') or text(parent, 'groupId')
+              artifact = text(root, 'artifactId')
+              pom_version = text(root, 'version') or text(parent, 'version')
+              if not group or not artifact or '$' in group or '$' in artifact:
+                  sys.exit(f'{path}: groupId or artifactId is missing or not a literal in pom.xml')
+              if pom_version != version:
+                  hint = ' (snapshot release PR merged without skip-snapshot?)' if (pom_version or '').endswith('-SNAPSHOT') else ''
+                  sys.exit(f'{path}: pom.xml version {pom_version} differs from manifest version {version}{hint}')
+              deps = [(text(d, 'groupId'), text(d, 'artifactId'))
+                      for d in root.findall(NS + 'dependencies/' + NS + 'dependency')]
+              modules[path] = {'group': group, 'artifact': artifact, 'version': version, 'deps': deps}
+
+          by_ga = {(m['group'], m['artifact']): p for p, m in modules.items()}
+          for m in modules.values():
+              m['deps'] = sorted({by_ga[d] for d in m['deps'] if d in by_ga})
+
+          def closure(path):
+              seen, todo = {path}, [path]
+              while todo:
+                  for dep in modules[todo.pop()]['deps']:
+                      if dep not in seen:
+                          seen.add(dep)
+                          todo.append(dep)
+              return sorted(seen)
+
+          for path, m in modules.items():
+              m['closure'] = closure(path)
+          json.dump(modules, sys.stdout)
+          PY
+          )
+
+          # The commit that set a module's manifest version: the oldest commit of the unbroken run of that
+          # version that ends at HEAD. Empty if the history does not hold it. Parsing the JSON works for compact
+          # and spaced manifests alike.
+          provenance() {
+            local path=$1 version=$2 prov="" rev value
+            while read -r rev; do
+              value=$(git show "$rev:$MANIFEST" 2>/dev/null | jq -r --arg p "$path" '.[$p] // empty' 2>/dev/null) || value=""
+              [ "$value" = "$version" ] || break
+              prov=$rev
+            done < <(git log --format=%H -- "$MANIFEST")
+            printf '%s' "$prov"
+          }
+
+          # Existence check, before any deploy. Only 404 means missing.
+          missing=()
+          mapfile -t paths < <(jq -r 'keys[]' <<<"$INFO")
+          for path in "${paths[@]}"; do
+            read -r group artifact version <<<"$(jq -r --arg p "$path" '.[$p] | "\(.group) \(.artifact) \(.version)"' <<<"$INFO")"
+            url="https://maven.pkg.github.com/${REPOSITORY}/${group//./\/}/${artifact}/${version}/${artifact}-${version}.pom"
+            code=$(curl -sS -L -o /dev/null -w '%{http_code}' -u "$MAVEN_USERNAME:$MAVEN_PASSWORD" "$url") || code=000
+            case "$code" in
+              200) echo "present: $path $version" ;;
+              404) echo "missing: $path $version"; missing+=("$path") ;;
+              *) echo "::error::$path $version: GitHub Packages answered HTTP $code; failing before any deploy."; exit 1 ;;
+            esac
+          done
+
+          # A missing module that is not released in this run must not be built from a HEAD that changed
+          # since the commit that set its version.
+          for path in "${missing[@]}"; do
+            if jq -e --arg p "$path" 'any(.[]; . == $p)' <<<"$RELEASED_JSON" >/dev/null; then
+              continue
+            fi
+            version=$(jq -r --arg p "$path" '.[$p].version' <<<"$INFO")
+            prov=$(provenance "$path" "$version")
+            if [ -z "$prov" ]; then
+              echo "::error::$path $version: cannot find the commit that set this version in the manifest history; not deploying. Recovery: publish it by hand from the release commit, or fix the manifest."
+              exit 1
+            fi
+            echo "provenance: $path $version $prov"
+            mapfile -t closure < <(jq -r --arg p "$path" '.[$p].closure[]' <<<"$INFO")
+            spec=(pom.xml)
+            for dir in "${closure[@]}"; do spec+=("$dir" ":(exclude)$dir/CHANGELOG.md"); done
+            rc=0
+            git diff --quiet "$prov" HEAD -- "${spec[@]}" || rc=$?
+            if [ "$rc" -eq 1 ]; then
+              echo "::error::$path $version: sources changed since $prov (the module or an in-repo upstream); not deploying a version built from HEAD. Changed paths:"
+              git diff --name-only "$prov" HEAD -- "${spec[@]}"
+              echo "Recovery: publish $version by hand from $prov, or bump the version."
+              exit 1
+            elif [ "$rc" -ne 0 ]; then
+              echo "::error::git diff failed for $path"; exit 1
+            fi
+          done
+
+          # Released modules plus missing modules, deduplicated.
+          MODULES=$({ jq -r '.[] | select(. != ".github")' <<<"$RELEASED_JSON"; printf '%s\n' "${missing[@]}"; } | sed '/^$/d' | sort -u | paste -sd, -)
+          echo "Deploying: ${MODULES:-none}"
+          echo "modules=$MODULES" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-        if: steps.release.outputs.releases_created == 'true'
+        if: steps.modules.outputs.modules != ''
         with:
           distribution: temurin
           java-version: ${{ inputs.java-version }}
@@ -39,28 +176,20 @@ jobs:
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
 
-      # Deploy only the modules released in this run. The .github package is a version file, not a Maven module.
-      - name: Work out released modules
-        if: steps.release.outputs.releases_created == 'true'
-        id: modules
-        env:
-          PATHS: ${{ steps.release.outputs.paths_released }}
-        run: |
-          MODULES=$(echo "$PATHS" | jq -r '[.[] | select(. != ".github")] | join(",")')
-          echo "modules=$MODULES" >> "$GITHUB_OUTPUT"
-
       # Two steps, not one `-am deploy`: -am would also deploy upstream modules that are SNAPSHOTs or
       # already published (spec 1 §7, correcting #17 §4). Install builds upstreams locally; deploy is targeted.
-      - name: Build released modules and their upstreams
-        if: steps.release.outputs.releases_created == 'true' && steps.modules.outputs.modules != ''
+      - name: Build modules to deploy and their upstreams
+        if: steps.modules.outputs.modules != ''
         env:
+          MODULES: ${{ steps.modules.outputs.modules }}
           MAVEN_USERNAME: ${{ github.actor }}
           MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-        run: mvn -B -ntp -Prelease -pl "${{ steps.modules.outputs.modules }}" -am install -DskipTests
+        run: mvn -B -ntp -Prelease -pl "$MODULES" -am install -DskipTests
 
-      - name: Deploy released modules
-        if: steps.release.outputs.releases_created == 'true' && steps.modules.outputs.modules != ''
+      - name: Deploy modules
+        if: steps.modules.outputs.modules != ''
         env:
+          MODULES: ${{ steps.modules.outputs.modules }}
           MAVEN_USERNAME: ${{ github.actor }}
           MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-        run: mvn -B -ntp -Prelease -pl "${{ steps.modules.outputs.modules }}" deploy -DskipTests
+        run: mvn -B -ntp -Prelease -pl "$MODULES" deploy -DskipTests

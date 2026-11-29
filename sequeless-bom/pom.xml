@@ -165,17 +165,17 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>store-core</artifactId>
-        <version>0.1.0</version>
+        <version>0.1.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>store-testkit</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>store-postgres-jsonb-adapter</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
       </dependency>
       <!-- Query artifacts at their released versions (spec 14, item 6). -->
       <dependency>
@@ -191,7 +191,7 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-core</artifactId>
-        <version>0.2.2</version>
+        <version>0.2.3</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
@@ -201,17 +201,17 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-testkit</artifactId>
-        <version>0.2.2</version>
+        <version>0.3.0</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-postgres-jsonb-adapter</artifactId>
-        <version>0.2.2</version>
+        <version>0.3.0</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-spring-boot-autoconfig</artifactId>
-        <version>0.6.0</version>
+        <version>0.7.0</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.8.0...sequeless-bom-v0.9.0) (2026-11-29)
+
+
+### Features
+
+* **bom:** pin store and query releases at their released versions ([#91](https://github.com/sequeless/sequeless-build/issues/91)) ([c02f949](https://github.com/sequeless/sequeless-build/commit/c02f949c0283df9756b3a5476c997cfc6a8c49ff))
+
 ## [0.8.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.7.0...sequeless-bom-v0.8.0) (2026-11-28)
 
 

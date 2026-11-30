@@ -82,12 +82,12 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-core</artifactId>
-        <version>0.2.1</version>
+        <version>0.3.0</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-jena-adapter</artifactId>
-        <version>0.4.0</version>
+        <version>0.4.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
@@ -97,12 +97,12 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>behaviour-contract</artifactId>
-        <version>0.2.1</version>
+        <version>0.3.0</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>automation-contract</artifactId>
-        <version>0.2.1</version>
+        <version>0.3.0</version>
       </dependency>
       <!-- Stage 4: sequeless-automation at its released versions (spec 15, section 6). -->
       <dependency>
@@ -153,13 +153,13 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-testfixtures</artifactId>
-        <version>0.2.1</version>
+        <version>0.3.0</version>
       </dependency>
       <!-- ontology-postgres-adapter 0.1.1 is released and compile-depends on ontology-core 0.2.1, which this BOM manages. -->
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-postgres-adapter</artifactId>
-        <version>0.1.1</version>
+        <version>0.2.0</version>
       </dependency>
       <!-- Store artifacts at their released versions (spec 18, section 8, U10). -->
       <dependency>

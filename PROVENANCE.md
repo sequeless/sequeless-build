@@ -1,9 +1,9 @@
 # Provenance
 
-sequeless-build was started fresh on 2026-10-27, with no imported history, as set out in
+Maintainers started sequeless-build fresh on 2026-10-27, with no imported history, as specified in
 https://github.com/sequeless/sequeless-prototype/issues/23.
 
-Its build conventions were merged from three repos:
+Maintainers merged its build conventions from three repos:
 
 | Source | SHA | Paths | Use |
 |---|---|---|---|

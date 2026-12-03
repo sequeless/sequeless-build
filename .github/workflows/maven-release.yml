@@ -177,7 +177,7 @@ jobs:
           server-password: MAVEN_PASSWORD
 
       # Two steps, not one `-am deploy`: -am would also deploy upstream modules that are SNAPSHOTs or
-      # already published (spec 1 §7, correcting #17 §4). Install builds upstreams locally; deploy is targeted.
+      # already published (correcting #17 §4). Install builds upstreams locally; deploy is targeted.
       - name: Build modules to deploy and their upstreams
         if: steps.modules.outputs.modules != ''
         env:

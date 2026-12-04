@@ -79,6 +79,7 @@
         <artifactId>expression-spring-boot-autoconfig</artifactId>
         <version>0.1.4</version>
       </dependency>
+      <!-- ontology-core 0.3.0 is the released version this BOM pins. -->
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-core</artifactId>

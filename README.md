@@ -146,7 +146,7 @@ sequenceDiagram
   Note over RP,GP: The workflow_dispatch path deploys only the parent at a deploy-tag.
 ```
 
-A release deploys the modules it releases and any manifest module that GitHub Packages lacks. It uses two steps. `install -am` builds the upstreams locally. `deploy -pl` then deploys only the released and missing modules. A single `-am deploy` would also deploy upstream SNAPSHOTs and modules that are already published (corrects sequeless-prototype #17 §4).
+A release deploys the modules it releases and any manifest module that GitHub Packages lacks. It uses two steps. `install -am` builds the upstreams locally. `deploy -pl` then deploys only the released and missing modules. A single `-am deploy` would also deploy upstream SNAPSHOTs and modules that are already published.
 
 ## Build and test
 
@@ -178,6 +178,7 @@ The parent runs `spotless:check` at `verify`. It rejects Java sources and POMs t
 - Publishing: [#18 Where to publish artifacts](https://github.com/sequeless/sequeless-prototype/issues/18) (its interim note supersedes the issue for now: GitHub Packages at `maven.pkg.github.com/sequeless/<repo>`, group `org.sequeless`; this repo defers Maven Central)
 - Plan: [#23 Order of the extraction plan and how git history is kept](https://github.com/sequeless/sequeless-prototype/issues/23)
 - Provenance: [PROVENANCE.md](PROVENANCE.md)
+- Decisions: [docs/adr/](docs/adr/) holds the architecture decisions for this repository.
 
 ## Related repositories
 

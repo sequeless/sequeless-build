@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Notes for agents working in this repo. The spec is `docs/spec-01.md`.
+Notes for agents working in this repo. Spec 01 is closed. Its work is in the released parent POM 0.1.3 and the BOM 0.9.0.
 
 ## Releases (release-please)
 

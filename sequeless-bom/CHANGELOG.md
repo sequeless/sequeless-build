@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.9.0...sequeless-bom-v0.9.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **bom:** release the ontology-core 0.3.0 pin ([#98](https://github.com/sequeless/sequeless-build/issues/98)) ([4ced674](https://github.com/sequeless/sequeless-build/commit/4ced6746e75cac5711e3cd60ac74c49dbdb6cabb))
+
 ## [0.9.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.8.0...sequeless-bom-v0.9.0) (2026-11-29)
 
 

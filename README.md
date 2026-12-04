@@ -25,7 +25,7 @@ Inherit the parent POM with this snippet. Replace the `<version>` placeholder wi
 <parent>
   <groupId>org.sequeless</groupId>
   <artifactId>sequeless-build-parent</artifactId>
-  <version><version></version>
+  <version>VERSION</version>
 </parent>
 ```
 

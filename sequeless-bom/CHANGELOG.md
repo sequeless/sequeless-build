@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.9.1...sequeless-bom-v0.10.0) (2026-12-07)
+
+
+### Features
+
+* **bom:** pin the ontology, query, store and expression releases ([5aa3ea1](https://github.com/sequeless/sequeless-build/commit/5aa3ea169dd238b2437521b02bd27d6cb91c31c3))
+
 ## [0.9.1](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.9.0...sequeless-bom-v0.9.1) (2026-12-04)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.10.0...sequeless-bom-v0.10.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* bump the BOM to the released sequeless.org module versions ([cc201a7](https://github.com/sequeless/sequeless-build/commit/cc201a799597bfd73c2b2b03138dd5341567453a))
+
 ## [0.10.0](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.9.1...sequeless-bom-v0.10.0) (2026-12-07)
 
 

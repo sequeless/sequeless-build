@@ -83,27 +83,27 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-core</artifactId>
-        <version>0.4.0</version>
+        <version>0.4.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-jena-adapter</artifactId>
-        <version>0.7.0</version>
+        <version>0.7.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>schema-contract</artifactId>
-        <version>0.3.0</version>
+        <version>0.3.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>behaviour-contract</artifactId>
-        <version>0.4.0</version>
+        <version>0.4.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>automation-contract</artifactId>
-        <version>0.4.0</version>
+        <version>0.4.1</version>
       </dependency>
       <!-- Stage 4: sequeless-automation at its released versions (spec 15, section 6). -->
       <dependency>
@@ -154,65 +154,65 @@
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-testfixtures</artifactId>
-        <version>0.5.0</version>
+        <version>0.5.1</version>
       </dependency>
       <!-- ontology-postgres-adapter 0.1.1 is released and compile-depends on ontology-core 0.2.1, which this BOM manages. -->
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>ontology-postgres-adapter</artifactId>
-        <version>0.4.0</version>
+        <version>0.4.1</version>
       </dependency>
       <!-- Store artifacts at their released versions (spec 18, section 8, U10). -->
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>store-core</artifactId>
-        <version>0.2.0</version>
+        <version>0.2.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>store-testkit</artifactId>
-        <version>0.3.0</version>
+        <version>0.3.2</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>store-postgres-jsonb-adapter</artifactId>
-        <version>0.4.0</version>
+        <version>0.4.1</version>
       </dependency>
       <!-- Query artifacts at their released versions (spec 14, item 6). -->
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-field</artifactId>
-        <version>0.2.0</version>
+        <version>0.2.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-field-testfixtures</artifactId>
-        <version>0.3.0</version>
+        <version>0.3.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-core</artifactId>
-        <version>0.3.0</version>
+        <version>0.3.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-schema-adapter</artifactId>
-        <version>0.5.0</version>
+        <version>0.5.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-testkit</artifactId>
-        <version>0.5.0</version>
+        <version>0.5.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-postgres-jsonb-adapter</artifactId>
-        <version>0.5.0</version>
+        <version>0.5.1</version>
       </dependency>
       <dependency>
         <groupId>org.sequeless</groupId>
         <artifactId>query-spring-boot-autoconfig</artifactId>
-        <version>0.9.0</version>
+        <version>0.9.1</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

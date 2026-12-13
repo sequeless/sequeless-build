@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/sequeless/sequeless-build/compare/workflows-v0.1.4...workflows-v0.1.5) (2026-12-13)
+
+
+### Bug Fixes
+
+* **workflows:** restore the Maven cache from the newest key when a POM changes ([1851401](https://github.com/sequeless/sequeless-build/commit/18514014afad85cb897c6067099d9d5cbef0b685))
+
 ## [0.1.4](https://github.com/sequeless/sequeless-build/compare/workflows-v0.1.3...workflows-v0.1.4) (2026-11-28)
 
 

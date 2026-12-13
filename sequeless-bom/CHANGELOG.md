@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.2](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.10.1...sequeless-bom-v0.10.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* bump the BOM to the released ontology, automation and query versions ([2d27155](https://github.com/sequeless/sequeless-build/commit/2d2715591de1826028608070a5ba646cef4790af))
+
 ## [0.10.1](https://github.com/sequeless/sequeless-build/compare/sequeless-bom-v0.10.0...sequeless-bom-v0.10.1) (2026-12-12)
 
 
